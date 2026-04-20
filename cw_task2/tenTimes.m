@@ -2,7 +2,7 @@ clear; clc; close all;
 load('xy.mat');
 numCities = size(xy,1);
 popSize = 100; maxGenerations = 10000; tournamentSize = 3; mutationRate = 0.2; crossoverRate = 0.8;
-tenRunsFitness = zeros(1,10); % 存储10次运行的末代最优适应度
+tenRunsFitness = zeros(1,10); 
 for run = 1:10
     population = createPopulation(popSize, numCities);
     bestFitnessHistory = zeros(maxGenerations, 1);
@@ -15,8 +15,6 @@ for run = 1:10
     [bestFitness, bestIdx] = min(fitness);
     bestFitnessHistory(gen) = bestFitness;
     bestRoute = population(bestIdx, :);
-
-    
 
 
     newPopulation = zeros(popSize, numCities);
@@ -52,7 +50,7 @@ for run = 1:10
 
     population = newPopulation;
     end
-    % 复制原GA主循环（for gen = 1:maxGenerations ... end），粘贴到此处
+    
     tenRunsFitness(run) = bestFitnessHistory(end);
     fprintf('The %dth run, final optimal fitness = %.4f\n', run, bestFitnessHistory(end));
 end
